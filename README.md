@@ -1,49 +1,30 @@
-# Obsidian Installer Mirror
+# Obsidian Windows 安装与校验指南
 
-本仓库是 [Obsidian](https://obsidian.md) 桌面版 **Windows 安装包的文件镜像**，内容为官方原版、未做任何修改，仅用于加速/备用下载。
+这是一个非官方指南，记录 Obsidian 的官方下载渠道和 Windows 安装包的 SHA-256 校验方法。
 
-## 关于 Obsidian
+## 官方下载
 
-Obsidian 是一款**本地优先（local-first）**的 Markdown 笔记与个人知识库应用：
+- **安装最新版（推荐）：** 前往 [Obsidian 官方下载页](https://obsidian.md/download)，选择 Windows。
+- **需要 v1.15.1：** 前往 [Obsidian 官方 GitHub Release](https://github.com/obsidianmd/obsidian-releases/releases/tag/v1.15.1)，在 Assets 中下载 `Obsidian-1.15.1.exe`。请不要从本仓库的旧镜像下载。
 
-- 所有笔记以纯 `.md` 文件保存在你自己的磁盘上，不锁定格式、不依赖云端
-- 支持双向链接（`[[笔记]]`）、关系图谱、Canvas 白板、分屏与标签
-- 插件与主题生态丰富（社区插件市场），可按需扩展
-- 支持端到端加密同步（Obsidian Sync，付费）与本地/第三方同步方案（如 Git、网盘）
-- 跨平台：Windows / macOS / Linux，以及 iOS / Android 移动端
+## 校验 v1.15.1 安装包
 
-软件本体对个人使用免费，**闭源商业软件**；同步、发布等附加服务需付费。
-
-## 请优先使用官方渠道
-
-| 用途 | 链接 |
-| --- | --- |
-| 官网 | https://obsidian.md |
-| 官方下载（推荐） | https://obsidian.md/download |
-| 帮助文档 | https://help.obsidian.md |
-| 更新日志 | https://obsidian.md/changelog |
-| 价格与商业授权 | https://obsidian.md/pricing |
-
-> 本仓库只是镜像，版本可能落后于官方。请始终以官网下载为准。
-
-## 镜像文件
-
-| 项 | 值 |
-| --- | --- |
-| 文件 | `Obsidian-1.15.1.exe`（Windows x64 安装包） |
-| 大小 | 339,406,872 字节（323.68 MB） |
-| SHA256 | `218C7D30ACC065355CE94719DD996D5E2A2347CDE3811EA5DC29380583F02B58` |
-| 下载 | [Releases → v1.15.1](https://github.com/noctide/obsidian-installer/releases/latest) |
-
-校验方法（PowerShell）：
+在安装包所在目录打开 PowerShell，运行：
 
 ```powershell
-Get-FileHash .\Obsidian-1.15.1.exe -Algorithm SHA256
-# 应得到 218C7D30ACC065355CE94719DD996D5E2A2347CDE3811EA5DC29380583F02B58
+Get-FileHash -LiteralPath '.\Obsidian-1.15.1.exe' -Algorithm SHA256
 ```
 
-## 版权与免责声明
+`Obsidian-1.15.1.exe` 的预期 SHA-256（不区分大小写）：
 
-- Obsidian 的著作权归 **Dynalist Inc.** 所有，本仓库**不提供**任何授权、破解或修改版本，也不代表官方。
-- 若用于商业用途，请购买官方商业授权：https://obsidian.md/pricing
-- 若权利人认为本镜像不当，请通过 Issue 联系，将立即删除。
+```text
+218C7D30ACC065355CE94719DD996D5E2A2347CDE3811EA5DC29380583F02B58
+```
+
+此值只适用于上述文件，不适用于其他版本或同一版本的其他安装包。如果结果不一致，请不要运行该文件，先确认文件名和版本，再从官方渠道重新下载。
+
+## 使用许可
+
+Obsidian 应用可免费用于个人和工作场景，商业许可证可自愿购买。Obsidian Sync 和 Obsidian Publish 是独立的付费服务。详见 [官方公告](https://obsidian.md/zh/blog/free-for-work/)和[价格页](https://obsidian.md/pricing)。
+
+本仓库不代表 Obsidian 官方，也不授予软件的再分发权限。软件使用和分发以 [Obsidian 官方条款](https://obsidian.md/terms#restrictions)为准。
